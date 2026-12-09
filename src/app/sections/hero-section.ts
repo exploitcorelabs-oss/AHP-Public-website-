@@ -1,4 +1,10 @@
-import { Component } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  afterNextRender,
+  inject,
+  signal,
+} from "@angular/core";
 import {
   COPY,
   DESCRIPTION,
@@ -18,7 +24,16 @@ import { Reveal } from "../reveal";
             For patients, families and care providers
           </p>
           <h1 id="hero-heading">
-            Your health.<br />Care that feels <span>closer.</span>
+            Your health.<br />Care that feels
+            <span class="rotator" aria-hidden="true">@for (word of
+              words; track word; let i = $index) {
+                <span
+                  class="rotator-word"
+                  [class.current]="i === wordIndex()"
+                  >{{ word }}.</span
+                >
+              }</span
+            ><span class="sr-only">closer.</span>
           </h1>
           <p class="mobile-intro">
             Find a doctor, access care and stay on track with treatment — all in
@@ -79,4 +94,17 @@ export class HeroSection {
   readonly description = DESCRIPTION;
   readonly assets = ASSETS;
   readonly options = START_OPTIONS;
+  readonly words = ["closer", "simple", "human", "yours"];
+  readonly wordIndex = signal(0);
+  private readonly destroyRef = inject(DestroyRef);
+  constructor() {
+    afterNextRender(() => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const timer = setInterval(
+        () => this.wordIndex.update((i) => (i + 1) % this.words.length),
+        2600,
+      );
+      this.destroyRef.onDestroy(() => clearInterval(timer));
+    });
+  }
 }

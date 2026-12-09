@@ -3,7 +3,6 @@
 ## Product intent & audience
 
 - Healthcare-oriented marketing/landing site (services, providers/care team, safety, founder story, FAQ, contact/partnerships, "Start here" options).
-- Repo: `exploitcorelabs-oss/AHP-Public-website-`, package `@a-health/public-web`.
 - Audience: prospective patients; copy tone suggests trust and clarity matters.
 - Open item: "Contact and partnerships" section still uses placeholder text; real contact details pending.
 
@@ -21,21 +20,21 @@
   - Hover: cards lift with soft shadow, buttons lift/press, patient photo slow zoom.
   - Animated FAQ accordion (glide open/close, + icon rotates to ×).
   - Header gains a soft shadow on scroll; subtle slide-in for sticky bar.
-- All animations must respect `prefers-reduced-motion` (existing pattern; app behaves fully static when reduced motion is set).
+- Hero headline word rotator: "Your health. Care that feels ___" cycles the last word through closer → simple → human → yours every ~2s with a flip-up transition.
+  - Grid-based stack so the rotator occupies the widest word's width — no layout jump during swap.
+  - Screen readers hear only the static word "closer" (rotating instances hidden; uses `sr-only` class now defined in global styles).
+- All animations must respect `prefers-reduced-motion` (rotator freezes on "closer" when reduced motion is set; app behaves fully static).
 - Gentle easing throughout; avoid abrupt/instant UI state changes (accordions, menus).
 
 ## Decisions, constraints & rationale
 
-- Angular project with a custom build pipeline: `node scripts/metadata.mjs && ng build && node scripts/prerender.mjs`; prerender uses a shared Playwright launcher (`scripts/browser.mjs`).
-- **Vercel deploys**: Vercel build machines lack a Playwright Chromium and can't install one normally. Fixed by adding a serverless-friendly Chromium package (dev-only) as a fallback in the launcher — used automatically when the regular Playwright browser is unavailable; local behavior unchanged. Keep this fallback in place for future deployments.
-- Vercel notes: pnpm 10.x auto-selected from lockfile; Node engines warning (`>=22.18.0`) is non-fatal; "Ignored build scripts" pnpm warning is benign.
-- Custom verification suite (~14 checks incl. accessibility, reduced-motion, static-HTML copy checks, mobile-menu scroll-lock). A timing race was fixed in the suite: assertions must wait for menu close handler to restore scroll, not assert immediately after Escape. Preserve that wait pattern for future UI state assertions.
-- Prerendering via Playwright requires the browser installed locally (sandbox used Playwright install).
+- Angular project with prerendering (Playwright browser required for prerender step in sandbox) and a custom verification suite (~15 checks incl. accessibility, reduced-motion, static-HTML copy checks).
+- Verification suite includes a mobile-menu scroll-lock check; a timing race was fixed in the script itself (assertions must wait for the menu close handler to restore scroll, not assert immediately after Escape). Preserve that wait pattern for future UI state assertions.
 - Motion additions are built on top of existing reduced-motion handling rather than replacing it.
+- Word rotator pairs with static-copy verification: SR-only fallback ensures the static/prerendered HTML still contains meaningful headline text.
 
 ## Open questions & assumptions
 
 - Real contact/partnership details not yet provided — placeholder still in place.
-- Further motion ideas (page transitions, form micro-interactions) not yet requested; assume current scope covers the "boring/static" concern.
-- Vercel deploy fix not yet confirmed by a successful user redeploy; watch for new build errors from the serverless Chromium path.
+- Further motion ideas (page transitions, form micro-interactions) not yet requested; user seemed satisfied that scroll animations cover the "boring/static" concern, plus the new word rotator.
 - Assume `.bolt/prompt` global instructions exist and take precedence when present.
