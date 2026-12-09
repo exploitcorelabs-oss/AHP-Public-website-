@@ -3,7 +3,6 @@ import { Component } from "@angular/core";
 import {
   ASSETS,
   AVAILABILITY,
-  NAV,
   STAFF_LOGIN,
 } from "./content/site-content";
 
@@ -12,6 +11,7 @@ import {
   standalone: true,
   template: `
     <footer id="staff" class="site-footer">
+
       <div class="container">
         <div class="footer-top">
 
@@ -29,40 +29,51 @@ import {
               accessible, secure and reliable digital healthcare.
             </p>
 
+            <!-- Social media -->
             <div class="social-links">
-              <a href="https://www.facebook.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="Facebook">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
                 <i class="bi bi-facebook"></i>
               </a>
 
-              <a href="https://www.instagram.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
                 <i class="bi bi-instagram"></i>
               </a>
 
-              <a href="https://www.linkedin.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="LinkedIn">
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
                 <i class="bi bi-linkedin"></i>
               </a>
 
-              <a href="https://www.youtube.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="YouTube">
-                <i class="bi bi-youtube"></i>
+              <a
+                href="https://x.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+              >
+                <i class="bi bi-twitter-x"></i>
               </a>
 
-              <a href="https://x.com/"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="X">
-                <i class="bi bi-twitter-x"></i>
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+              >
+                <i class="bi bi-youtube"></i>
               </a>
             </div>
           </div>
@@ -87,8 +98,13 @@ import {
           <!-- Contact -->
           <div class="footer-contact">
             <h2>Get in touch</h2>
-            <p>Have questions or need assistance?</p>
-            <a href="mailto:info@afr on e ohealth.com">
+            <p>
+              Have questions or need assistance?
+              Our team is here to help.
+            </p>
+
+            <a href="mailto:YOUR_EMAIL_ADDRESS">
+              <i class="bi bi-envelope"></i>
               Contact our team
             </a>
           </div>
@@ -99,23 +115,27 @@ import {
       <!-- Bottom bar -->
       <div class="footer-bottom">
         <div class="container footer-bottom-inner">
+
           <p>
-            © {{ year }} AFRONEOHEALTH. {{ availability }}
+            © {{ year }} AFRONEOHEALTH.
+            {{ availability }}
           </p>
 
-          <div class="footer-bottom-links">
+          <nav class="footer-bottom-links" aria-label="Legal links">
             <a href="#safety">Privacy Policy</a>
+            <span class="footer-divider"></span>
             <a href="#terms">Terms of Service</a>
-          </div>
+          </nav>
+
         </div>
       </div>
+
     </footer>
   `,
   styleUrl: "./site-footer.css",
 })
 export class SiteFooter {
   readonly assets = ASSETS;
-  readonly nav = NAV;
   readonly staffLogin = STAFF_LOGIN;
   readonly availability = AVAILABILITY;
   readonly year = new Date().getFullYear();
