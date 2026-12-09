@@ -1,4 +1,8 @@
 
+/* ========================================
+   A-HEALTH FOOTER
+======================================== */
+
 .site-footer {
   padding: 72px 0 0;
   background: #ffffff;
@@ -17,6 +21,7 @@
 .footer-brand img {
   display: block;
   width: 170px;
+  max-width: 100%;
   height: auto;
   margin-bottom: 20px;
   object-fit: contain;
@@ -40,7 +45,7 @@
 }
 
 /* Navigation */
-.footer-top nav {
+.footer-top nav:not(.footer-bottom-links) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -64,10 +69,11 @@
   transform: translateX(3px);
 }
 
-/* Social icons */
+/* Social media */
 .social-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 23px;
 }
@@ -76,16 +82,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border: 1px solid #e4eaf0;
   border-radius: 50%;
   color: var(--navy);
   background: #ffffff;
-  font-size: 16px;
   text-decoration: none;
-  transition: all .25s ease;
+  transition: background .25s ease, color .25s ease,
+              border-color .25s ease, transform .25s ease;
+}
+
+.social-links a svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 
 .social-links a:hover {
@@ -109,15 +122,11 @@
   font-weight: 600;
 }
 
-.footer-contact > a i {
-  font-size: 16px;
-}
-
 /* Copyright bar */
 .footer-bottom {
   padding: 20px 0;
   background: #061b2d;
-  border-top: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(255, 255, 255, .08);
 }
 
 .footer-bottom-inner {
@@ -162,13 +171,22 @@
 .footer-divider {
   width: 1px;
   height: 15px;
-  background: rgba(255,255,255,.3);
+  background: rgba(255, 255, 255, .3);
+  flex-shrink: 0;
+}
+
+/* Accessible keyboard focus */
+.footer-top a:focus-visible,
+.footer-bottom a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 
 /* Tablet */
 @media (max-width: 899px) {
   .footer-top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 38px 32px;
   }
 }
@@ -185,7 +203,8 @@
     padding-bottom: 40px;
   }
 
-  .footer-brand p {
+  .footer-brand p,
+  .footer-contact p {
     max-width: 100%;
   }
 
