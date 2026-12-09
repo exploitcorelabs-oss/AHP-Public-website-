@@ -53,7 +53,7 @@ import { Reveal } from "../reveal";
         </div>
         <figure class="hero-photo">
           <img
-            [src]="assets + 'images/hero.jpg'"
+            [src]="assets + 'images/hero.webp'"
             alt="Healthcare professional using a phone, illustrating digital care"
             width="1200"
             height="800"
