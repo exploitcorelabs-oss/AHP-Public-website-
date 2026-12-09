@@ -1,6 +1,27 @@
 .hero {
   padding: 76px 0 150px;
 }
+.hero-copy > *,
+.intro,
+.actions,
+.hero-photo {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.intro {
+  animation-delay: 0.15s;
+}
+.actions {
+  animation-delay: 0.3s;
+}
+.hero-photo {
+  animation-delay: 0.2s;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 1fr;

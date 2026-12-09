@@ -5,9 +5,11 @@ import {
   ASSETS,
   START_OPTIONS,
 } from "../content/site-content";
+import { Reveal } from "../reveal";
 @Component({
   selector: "hero-section",
   standalone: true,
+  imports: [Reveal],
   template: ` <section class="hero dark" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -55,14 +57,14 @@ import {
       class="container start-wrap"
       aria-labelledby="start-title"
     >
-      <div class="start-panel">
+      <div class="start-panel" reveal>
         <div class="start-heading">
           <h2 id="start-title">Start here</h2>
           <p>Choose the description that fits you.</p>
         </div>
         <div class="start-options">
-          @for (item of options; track item.title) {
-            <a [href]="item.href"
+          @for (item of options; track item.title; let i = $index) {
+            <a [href]="item.href" reveal [revealDelay]="i * 70"
               ><h3>{{ item.title }}</h3>
               <p>{{ item.text }}</p></a
             >

@@ -1,15 +1,18 @@
 import { Component, signal } from "@angular/core";
 import { ASSETS } from "../content/site-content";
 import { FOUNDER } from "../content/founder";
+import { Reveal } from "../reveal";
 @Component({
   selector: "founder-statement",
   standalone: true,
+  imports: [Reveal],
   template: `<section
     class="container section founder"
     aria-labelledby="founder-heading"
   >
     <img
       class="founder-photo"
+      reveal
       [src]="assets + founder.photo"
       [alt]="founder.name"
       width="976"
@@ -17,7 +20,7 @@ import { FOUNDER } from "../content/founder";
       loading="lazy"
       decoding="async"
     />
-    <div>
+    <div reveal [revealDelay]="120">
       <p class="eyebrow">Founder’s message</p>
       <h2 id="founder-heading">Welcome to A-HEALTH.</h2>
       <h3>{{ founder.name }}</h3>

@@ -1,20 +1,22 @@
 import { Component } from "@angular/core";
 import { SAFETY, COPY } from "../content/site-content";
+import { Reveal } from "../reveal";
 @Component({
   selector: "safety-section",
   standalone: true,
+  imports: [Reveal],
   template: `<section
     id="safety"
     class="container section"
     aria-labelledby="safety-heading"
   >
-    <p class="eyebrow">Privacy and safety</p>
-    <h2 id="safety-heading">
+    <p class="eyebrow" reveal>Privacy and safety</p>
+    <h2 id="safety-heading" reveal [revealDelay]="60">
       Clear about what A-HEALTH is, and what it is not.
     </h2>
     <div class="safety-grid">
-      @for (item of items; track item.title) {
-        <article>
+      @for (item of items; track item.title; let i = $index) {
+        <article reveal [revealDelay]="i * 70">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>

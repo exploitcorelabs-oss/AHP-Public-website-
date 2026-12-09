@@ -7,8 +7,7 @@ import {
   DestroyRef,
   inject,
 } from "@angular/core";
-import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
-@Component({
+import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";@Component({
   selector: "site-header",
   standalone: true,
   template: `<div class="utility dark">
@@ -19,7 +18,7 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";
         </div>
       </div>
     </div>
-    <header class="floating-header">
+    <header class="floating-header" [class.scrolled]="scrolled()">
       <div class="container header-inner">
         <a class="brand" href="#main" aria-label="A-HEALTH homepage"
           ><strong>A-HEALTH</strong
@@ -101,6 +100,7 @@ export class SiteHeader {
   readonly staffLogin = STAFF_LOGIN;
   readonly assets = ASSETS;
   readonly open = signal(false);
+  readonly scrolled = signal(false);
   @ViewChild("dialog") private dialog!: ElementRef<HTMLDialogElement>;
   @ViewChild("trigger") private trigger!: ElementRef<HTMLButtonElement>;
   private previousOverflow = "";
@@ -116,6 +116,13 @@ export class SiteHeader {
         media.removeEventListener("change", resize);
         if (this.open()) document.body.style.overflow = this.previousOverflow;
       });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const onScroll = () => this.scrolled.set(window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      this.destroy.onDestroy(() =>
+        window.removeEventListener("scroll", onScroll),
+      );
     });
   }
   showMenu() {

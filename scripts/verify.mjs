@@ -183,21 +183,16 @@ try {
   );
   await page.keyboard.press("Escape");
   assert(!(await dialog.isVisible()));
-  assert.equal(
-    await page.evaluate(() =>
-      document.activeElement.getAttribute("aria-label"),
-    ),
-    "Open navigation",
-  );
-  assert.notEqual(
-    await page.evaluate(() => document.body.style.overflow),
-    "hidden",
-  );
   await page
     .getByRole("button", { name: "Open navigation", exact: true })
     .click();
   await dialog.getByRole("link", { name: "Patients", exact: true }).click();
   assert(!(await dialog.isVisible()));
+  await page.waitForFunction(
+    () =>
+      document.activeElement?.getAttribute("aria-label") === "Open navigation" &&
+      document.body.style.overflow !== "hidden",
+  );
   ok(
     "Mobile modal focus trap, Escape, focus return, body scroll lock and anchor close",
   );

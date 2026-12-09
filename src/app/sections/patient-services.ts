@@ -7,39 +7,41 @@ import {
   DOWNLOAD_NOTICE,
   ASSETS,
 } from "../content/site-content";
+import { Reveal } from "../reveal";
 @Component({
   selector: "patient-services",
   standalone: true,
+  imports: [Reveal],
   template: ` <section
       id="platform"
       class="container section"
       aria-labelledby="platform-heading"
     >
-      <p class="eyebrow">The platform</p>
-      <h2 id="platform-heading">
+      <p class="eyebrow" reveal>The platform</p>
+      <h2 id="platform-heading" reveal [revealDelay]="60">
         One connected journey, from first question to follow-up.
       </h2>
-      <p class="lead">
+      <p class="lead" reveal [revealDelay]="120">
         A-HEALTH connects patients, families and healthcare professionals across
         access to care, consultation, prescriptions, investigations, referrals
         and follow-up.
       </p>
       <div class="service-grid">
-        @for (tile of tiles; track tile.title) {
-          <article>
+        @for (tile of tiles; track tile.title; let i = $index) {
+          <article reveal [revealDelay]="i * 70">
             <h3>{{ tile.title }}</h3>
             <p>{{ tile.text }}</p>
           </article>
         }
       </div>
-      <p class="readiness">{{ readiness }} {{ availability }}</p>
+      <p class="readiness" reveal>{{ readiness }} {{ availability }}</p>
     </section>
     <section
       id="p"
       class="container section patient-intro"
       aria-labelledby="patients-heading"
     >
-      <div>
+      <div reveal>
         <p class="eyebrow">For patients and families</p>
         <h2 id="patients-heading">
           Understand your care. Follow every next step.
@@ -51,7 +53,7 @@ import {
         </p>
         <p>{{ download }}</p>
       </div>
-      <figure>
+      <figure reveal [revealDelay]="120">
         <img
           [src]="assets + 'images/consultation.jpg'"
           width="1200"
