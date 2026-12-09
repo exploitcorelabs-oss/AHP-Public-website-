@@ -12,8 +12,8 @@
 /* Main layout */
 .footer-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
-  gap: 42px;
+  grid-template-columns: 1.5fr 1fr 1fr 1.15fr 1.2fr;
+  gap: 30px;
   padding-bottom: 55px;
 }
 
@@ -122,6 +122,65 @@
   font-weight: 600;
 }
 
+/* App download */
+.footer-app p {
+  max-width: 260px;
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.app-download-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.app-store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 170px;
+  min-height: 52px;
+  padding: 7px 13px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  background: #061b2d;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.app-store-link:hover {
+  background: #102f48;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.app-store-link svg {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+.app-store-link span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.app-store-link small {
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.app-store-link strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
 /* Copyright bar */
 .footer-bottom {
   padding: 20px 0;
@@ -171,11 +230,11 @@
 .footer-divider {
   width: 1px;
   height: 15px;
-  background: rgba(255, 255, 255, .3);
   flex-shrink: 0;
+  background: rgba(255, 255, 255, .3);
 }
 
-/* Accessible keyboard focus */
+/* Keyboard accessibility */
 .footer-top a:focus-visible,
 .footer-bottom a:focus-visible {
   outline: 2px solid var(--teal);
@@ -184,7 +243,7 @@
 }
 
 /* Tablet */
-@media (max-width: 899px) {
+@media (max-width: 1100px) {
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 38px 32px;
@@ -204,8 +263,14 @@
   }
 
   .footer-brand p,
-  .footer-contact p {
+  .footer-contact p,
+  .footer-app p {
     max-width: 100%;
+  }
+
+  .app-download-links {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .footer-bottom {
