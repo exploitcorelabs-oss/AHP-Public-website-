@@ -28,12 +28,6 @@
   color: var(--ink-soft);
   margin: 0;
 }
-.readiness {
-  font-size: 14px;
-  color: var(--ink-mute);
-  margin-top: 22px;
-  max-width: 850px;
-}
 .patient-intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -55,11 +49,6 @@
 }
 .patient-intro figure:hover img {
   transform: scale(1.04);
-}
-.patient-intro figcaption {
-  font-size: 13px;
-  color: var(--ink-mute);
-  margin-top: 10px;
 }
 .patient-intro p:not(.eyebrow) {
   color: var(--ink-soft);

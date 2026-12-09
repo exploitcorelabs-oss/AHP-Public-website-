@@ -1,17 +1,11 @@
 import { Component } from "@angular/core";
-import {
-  PLATFORM_AREAS,
-  COPY,
-  AVAILABILITY,
-  READINESS,
-  DOWNLOAD_NOTICE,
-  ASSETS,
-} from "../content/site-content";
+import { PLATFORM_AREAS, COPY, ASSETS } from "../content/site-content";
 import { Reveal } from "../reveal";
+import { Parallax } from "../parallax";
 @Component({
   selector: "patient-services",
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, Parallax],
   template: ` <section
       id="platform"
       class="container section"
@@ -34,26 +28,23 @@ import { Reveal } from "../reveal";
           </article>
         }
       </div>
-      <p class="readiness" reveal>{{ readiness }} {{ availability }}</p>
     </section>
     <section
       id="p"
       class="container section patient-intro"
       aria-labelledby="patients-heading"
     >
-      <div reveal>
+      <div id="how">
         <p class="eyebrow">For patients and families</p>
         <h2 id="patients-heading">
           Understand your care. Follow every next step.
         </h2>
-        <p class="lead" id="how">
-          {{ copy.patientLead }} Create your account, choose your care, and stay
+        <p>{{ copy.patientLead }} Create your account, choose your care, and stay
           connected: review appointments, prescriptions and next steps in the
           app.
         </p>
-        <p>{{ download }}</p>
       </div>
-      <figure reveal [revealDelay]="120">
+      <figure parallax [parallax]="0.06">
         <img
           [src]="assets + 'images/consultation.jpg'"
           width="1200"
@@ -62,9 +53,6 @@ import { Reveal } from "../reveal";
           loading="lazy"
           decoding="async"
         />
-        <figcaption>
-          Illustrative photograph, not an A-HEALTH clinician or facility.
-        </figcaption>
       </figure>
     </section>`,
   styleUrl: "./patient-services.css",
@@ -72,8 +60,5 @@ import { Reveal } from "../reveal";
 export class PatientServices {
   readonly tiles = PLATFORM_AREAS;
   readonly copy = COPY;
-  readonly availability = AVAILABILITY;
-  readonly readiness = READINESS;
-  readonly download = DOWNLOAD_NOTICE;
   readonly assets = ASSETS;
 }

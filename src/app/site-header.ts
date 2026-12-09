@@ -19,6 +19,7 @@ import { ASSETS, NAV, STAFF_LOGIN } from "./content/site-content";@Component({
       </div>
     </div>
     <header class="floating-header" [class.scrolled]="scrolled()">
+      <div class="scroll-progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
       <div class="container header-inner">
         <a class="brand" href="#main" aria-label="A-HEALTH homepage"
           ><strong>A-HEALTH</strong
@@ -101,6 +102,7 @@ export class SiteHeader {
   readonly assets = ASSETS;
   readonly open = signal(false);
   readonly scrolled = signal(false);
+  readonly progress = signal(0);
   @ViewChild("dialog") private dialog!: ElementRef<HTMLDialogElement>;
   @ViewChild("trigger") private trigger!: ElementRef<HTMLButtonElement>;
   private previousOverflow = "";
@@ -117,7 +119,11 @@ export class SiteHeader {
         if (this.open()) document.body.style.overflow = this.previousOverflow;
       });
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const onScroll = () => this.scrolled.set(window.scrollY > 8);
+      const onScroll = () => {
+        this.scrolled.set(window.scrollY > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        this.progress.set(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      };
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
       this.destroy.onDestroy(() =>

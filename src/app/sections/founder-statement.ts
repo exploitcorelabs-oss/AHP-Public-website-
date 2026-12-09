@@ -2,10 +2,11 @@ import { Component, signal } from "@angular/core";
 import { ASSETS } from "../content/site-content";
 import { FOUNDER } from "../content/founder";
 import { Reveal } from "../reveal";
+import { Parallax } from "../parallax";
 @Component({
   selector: "founder-statement",
   standalone: true,
-  imports: [Reveal],
+  imports: [Reveal, Parallax],
   template: `<section
     class="container section founder"
     aria-labelledby="founder-heading"
@@ -13,6 +14,8 @@ import { Reveal } from "../reveal";
     <img
       class="founder-photo"
       reveal
+      parallax
+      [parallax]="0.05"
       [src]="assets + founder.photo"
       [alt]="founder.name"
       width="976"

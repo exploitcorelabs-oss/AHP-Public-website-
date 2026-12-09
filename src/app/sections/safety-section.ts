@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { SAFETY, COPY } from "../content/site-content";
+import { SAFETY } from "../content/site-content";
 import { Reveal } from "../reveal";
 @Component({
   selector: "safety-section",
@@ -22,7 +22,6 @@ import { Reveal } from "../reveal";
         </article>
       }
     </div>
-    <p class="payment-note">{{ copy.paymentNotice }}</p>
   </section>`,
   styles: [
     `
@@ -51,11 +50,6 @@ import { Reveal } from "../reveal";
         font-size: 15px;
         margin: 0;
       }
-      .payment-note {
-        font-size: 14px;
-        color: var(--ink-soft);
-        margin-top: 20px;
-      }
       @media (max-width: 899px) {
         .safety-grid {
           grid-template-columns: 1fr 1fr;
@@ -71,5 +65,4 @@ import { Reveal } from "../reveal";
 })
 export class SafetySection {
   readonly items = SAFETY;
-  readonly copy = COPY;
 }
