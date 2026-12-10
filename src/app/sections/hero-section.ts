@@ -30,7 +30,7 @@ import { Reveal } from "../reveal";
                 <span
                   class="rotator-word"
                   [class.current]="i === wordIndex()"
-                  >{{ word }}.</span
+                  >{{ word }}</span
                 >
               }</span
             ><span class="sr-only">closer.</span>
