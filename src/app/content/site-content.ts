@@ -27,12 +27,6 @@ export const PLACEHOLDERS: Readonly<
   legal: "[Approved legal links]",
   download: "[App download link — awaiting public release]",
 };
-export const DOWNLOAD_NOTICE =
-  "The official download link will be added after public release.";
-export const AVAILABILITY =
-  "Service availability depends on participating facilities and providers.";
-export const READINESS =
-  "Some capabilities, such as SMS verification, AI support and payments, are being connected step by step and may not be available yet.";
 export const NAV = [
   { label: "Platform", href: "#platform" },
   { label: "Patients", href: "#p" },
@@ -155,13 +149,16 @@ export const STEPS = [
 export const FAQS = [
   {
     q: "Can I access care through this website?",
-    a: "This website explains the platform. Service availability depends on participating facilities and providers.",
+    a: "This website explains the platform and its connected care journey.",
   },
   {
     q: "Are all services free?",
     a: "Charges may vary by facility and provider.",
   },
-  { q: "Is the app available to download?", a: DOWNLOAD_NOTICE },
+  {
+    q: "Is the app available to download?",
+    a: "Download information will be shared here.",
+  },
   {
     q: "Can I submit my health information here?",
     a: "No. This website does not collect patient health information.",
@@ -189,7 +186,6 @@ export const COPY = {
   company:
     "AFRONEOHEALTH is the company. A-HEALTH is its integrated digital healthcare platform, connecting patients, families and healthcare professionals across the journey of care.",
   referralNotice: "Referral acceptance does not mean treatment has started.",
-  paymentNotice: "Payment-record status alone is not proof of money transfer.",
 } as const;
 
 export const START_OPTIONS = [

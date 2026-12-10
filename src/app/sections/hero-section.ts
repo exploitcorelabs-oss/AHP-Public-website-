@@ -59,7 +59,6 @@ import { Reveal } from "../reveal";
             height="800"
             fetchpriority="high"
           />
-          <figcaption>Illustrative photograph.</figcaption>
         </figure>
         <nav class="quick-links" aria-label="Explore patient care">
           <a href="#platform">Appointments</a><a href="#platform">Medicines</a

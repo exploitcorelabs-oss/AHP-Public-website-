@@ -18,9 +18,6 @@ import { COPY, ASSETS } from "../content/site-content";
           loading="lazy"
           decoding="async"
       /></picture>
-      <figcaption>
-        Illustrative photograph, not an A-HEALTH clinician or facility.
-      </figcaption>
     </figure>
     <div>
       <p class="eyebrow">Prevention and knowledge</p>
