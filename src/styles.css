@@ -232,11 +232,11 @@ button {
 .skip-link:focus {
   transform: translateY(0);
 }
-.reveal {
+.motion-ready .reveal {
   opacity: 0;
   transform: translateY(26px);
 }
-.reveal-in {
+.motion-ready .reveal-in {
   animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes reveal-up {

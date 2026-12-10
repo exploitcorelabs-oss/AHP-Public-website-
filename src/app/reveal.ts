@@ -2,6 +2,7 @@ import {
   Directive,
   ElementRef,
   OnDestroy,
+  afterNextRender,
   inject,
   input,
   numberAttribute,
@@ -18,7 +19,11 @@ export class Reveal implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private observer?: IntersectionObserver;
 
-  afterNextRender() {
+  constructor() {
+    afterNextRender(() => this.initialize());
+  }
+
+  private initialize() {
     const el = this.host.nativeElement;
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||

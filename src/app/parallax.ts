@@ -17,7 +17,11 @@ export class Parallax implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private cleanup?: () => void;
 
-  afterNextRender() {
+  constructor() {
+    afterNextRender(() => this.initialize());
+  }
+
+  private initialize() {
     const el = this.host.nativeElement;
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||

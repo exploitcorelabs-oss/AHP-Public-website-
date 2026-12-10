@@ -5,19 +5,22 @@ export async function launchBrowser() {
   const path =
     process.env.CHROME_PATH ||
     (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
-  if (path) {
-    return chromium.launch({
+  try {
+    // Stock Playwright browser when present (local dev, CI with browsers).
+    return await chromium.launch({
       headless: true,
       executablePath: path,
       args: ["--no-sandbox"],
     });
+  } catch (e) {
+    if (e && typeof e === "object" && "executor" in e) throw e;
+    // Minimal build images (e.g. Vercel) cannot run the stock browser;
+    // the serverless build ships its own binary and libraries.
+    const { default: serverless } = await import("@sparticuz/chromium");
+    return chromium.launch({
+      headless: true,
+      executablePath: await serverless.executablePath(),
+      args: [...serverless.args, "--no-sandbox"],
+    });
   }
-  // Vercel and other minimal build images cannot run the stock Playwright
-  // browser; the serverless build ships its own binary and libraries.
-  const { default: serverless } = await import("@sparticuz/chromium");
-  return chromium.launch({
-    headless: true,
-    executablePath: await serverless.executablePath(),
-    args: [...serverless.args, "--no-sandbox"],
-  });
 }

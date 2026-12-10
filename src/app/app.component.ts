@@ -1,14 +1,14 @@
-import { Component } from "@angular/core";
+import { Component, afterNextRender } from "@angular/core";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { HeroSection } from "./sections/hero-section";
 import { SafetySection } from "./sections/safety-section";
 import { PatientServices } from "./sections/patient-services";
 import { ProviderSection } from "./sections/provider-section";
-
 import { AboutSection } from "./sections/about-section";
 import { FounderStatement } from "./sections/founder-statement";
 import { FaqSection } from "./sections/faq-section";
+
 @Component({
   selector: "app-root",
   standalone: true,
@@ -19,7 +19,6 @@ import { FaqSection } from "./sections/faq-section";
     SafetySection,
     PatientServices,
     ProviderSection,
-
     AboutSection,
     FounderStatement,
     FaqSection,
@@ -31,4 +30,10 @@ import { FaqSection } from "./sections/faq-section";
     </main>
     <site-footer />`,
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    afterNextRender(() =>
+      document.documentElement.classList.add("motion-ready"),
+    );
+  }
+}
